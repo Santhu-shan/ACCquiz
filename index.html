@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171d19">
+  <title>Quizroom — Learn at your pace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="home-polish.css">
+  <link rel="stylesheet" href="blue-theme.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Quizroom home" id="brand-home"><span class="brand-mark">q<span>.</span></span><span>quizroom</span></a>
+      <div class="topbar-right"><button class="icon-button theme-button" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">☼</button></div>
+    </header>
+
+    <section id="welcome-view" class="view home-view">
+      <div class="home-intro">
+        <div class="home-stats"><span>TOPICS</span><strong id="topic-summary">Loading topics…</strong></div>
+        <div class="mode-switch-wrap"><span class="panel-kicker">LEARNING MODE</span><div class="mode-toggle" role="group" aria-label="Learning mode"><button type="button" class="mode-toggle-button active" data-mode="practice" aria-pressed="true">Practice</button><button type="button" class="mode-toggle-button" data-mode="learn" aria-pressed="false">Learn</button></div><small id="mode-description">Choose an answer. It locks after your first pick.</small></div>
+      </div>
+      <div class="all-topics-banner"><span class="all-topics-icon" aria-hidden="true">⇄</span><span class="all-topics-copy"><strong>All topics</strong><small>Every question, shuffled</small></span><button id="all-topics-button" class="random-quiz-button" type="button">Start Random Quiz <span>↗</span></button></div>
+      <div class="topic-toolbar">
+        <label class="topic-search"><span aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="Search topics" autocomplete="off" aria-label="Search topics"></label>
+        <div class="topic-filters" role="group" aria-label="Filter topics">
+          <button class="filter-tab active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-tab" type="button" data-filter="in-progress" aria-pressed="false">In Progress</button>
+          <button class="filter-tab" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+      </div>
+      <div id="workbook-grid" class="workbook-grid"></div>
+      <div id="file-hint" class="file-hint" role="status">Loading your courses…</div>
+    </section>
+
+    <section id="quiz-view" class="view quiz-view hidden">
+      <div class="quiz-topline"><button class="back-link" id="back-to-topics">← <span>Home</span></button><div class="quiz-meta"><span class="mode-pill" id="quiz-mode-pill">PRACTICE</span><span class="topic-label" id="quiz-topic-label"></span></div><button class="text-button" id="restart-quiz">Start over <span>↺</span></button></div>
+      <div id="quiz-content" class="quiz-content"><div class="question-head"><div class="question-count"><span id="question-number">01</span><span class="count-divider">/</span><span id="question-total">08</span></div><div class="progress-track"><div id="progress-fill"></div></div></div>
+        <div class="question-card"><div class="question-tag"><span class="spark">✳</span> <span id="question-topic">TOPIC</span></div><h1 id="question-text">Your question will appear here.</h1><div id="options-list" class="options-list"></div><div class="question-bottom"><span id="answer-note" class="answer-note"></span><div class="question-nav"><button id="previous-question" class="nav-button previous" aria-label="Previous question">←</button><button id="next-question" class="nav-button next" aria-label="Next question">→</button></div></div></div>
+      </div><div id="results-view" class="results-view hidden"><div class="result-mark">✳</div><div class="eyebrow">PRACTICE COMPLETE</div><h1 id="result-title">Nice work.</h1><p id="result-score">You scored 0 out of 0.</p><div class="score-track"><div id="score-fill"></div></div><button class="primary-button" id="result-home">Back to topics <span>↗</span></button></div><div class="quiz-footer"><span>TAKE A BREATH. YOU’RE DOING GREAT.</span><span>Use ← → to move between questions</span></div>
+    </section>
+
+    <section id="empty-view" class="view empty-view hidden"><div class="empty-mark">✳</div><h1>Your quiz is<br><span>ready to begin.</span></h1><p id="empty-message">Add Excel workbooks to the source folder to see their topics here.</p><a class="back-link empty-back" id="empty-back" href="#">← Back to start</a></section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
