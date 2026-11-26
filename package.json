@@ -5,6 +5,6 @@
   "description": "A simple practice and learn quiz from an Excel workbook",
   "scripts": {
     "build": "node build.js",
-    "start": "npm run build && node server.js"
+    "start": "npm run build && node scripts/local-server.js"
   }
 }

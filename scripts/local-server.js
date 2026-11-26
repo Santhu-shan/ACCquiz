@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.join(__dirname, 'public');
+const root = path.join(__dirname, '..', 'public');
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xls': 'application/vnd.ms-excel', '.csv': 'text/csv; charset=utf-8' };
 
 const server = http.createServer((req, res) => {
@@ -20,10 +20,7 @@ const server = http.createServer((req, res) => {
 });
 
 const preferredPort = Number(process.env.PORT) || 3000;
-const start = port => server.listen(port, () => {
-  const actualPort = server.address().port;
-  console.log(`Quiz ready at http://localhost:${actualPort}`);
-});
+const start = port => server.listen(port, () => console.log(`Quiz ready at http://localhost:${server.address().port}`));
 
 server.once('error', error => {
   if (error.code === 'EADDRINUSE' && !process.env.PORT && preferredPort === 3000) {
